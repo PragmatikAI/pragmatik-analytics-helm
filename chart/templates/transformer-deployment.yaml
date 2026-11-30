@@ -28,7 +28,7 @@ spec:
                 topologyKey: "kubernetes.io/hostname"
       containers:
         - name: transformer-server
-          image: {{ .Values.transformer.image }}
+          image: "{{ .Values.transformer.image.repository }}:{{ .Values.transformer.image.tag }}"
           imagePullPolicy: IfNotPresent
 
           volumeMounts:

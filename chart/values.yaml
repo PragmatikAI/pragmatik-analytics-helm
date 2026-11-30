@@ -3,6 +3,9 @@ nameOverride: ""
 url: "pragmatik.co"
 
 collector:
+  image:
+    repository: pragmatikai/pragmatik-collector-kafka
+    tag: "3.0.0"
   replicas: 1
   resources:
     requests:
@@ -26,6 +29,9 @@ collector:
     "/customdtsp/tp2": "/com.snowplowanalytics.snowplow/tp2"
 
 enrich:
+  image:
+    repository: pragmatikai/pragmatik-enrich-kafka
+    tag: "3.9.13"
   salt: "empty"
   resources:
     requests:
@@ -100,6 +106,9 @@ iglu:
         appDb: snowplow-iglu
 
 transformer:
+  image:
+    repository: pragmatikai/pragmatik-transformer
+    tag: "1.5.1"
   kafka:
     bootstrapServiceName: kafka
     bootstrapServicePort: 9092

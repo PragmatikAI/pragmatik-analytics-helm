@@ -28,9 +28,9 @@ spec:
                 topologyKey: "kubernetes.io/hostname"
       containers:
         - name: collector-server
-          image: pragmatikai/scala-stream-collector-kafka:2.10.3
+          image: "{{ .Values.collector.image.repository }}:{{ .Values.collector.image.tag }}"
           command:
-            - "/home/snowplow/bin/snowplow-stream-collector"
+            - "/home/snowplow/bin/pragmatik-collector"
             - "--config"
             - "/snowplow/config/config.hocon"
           imagePullPolicy: IfNotPresent

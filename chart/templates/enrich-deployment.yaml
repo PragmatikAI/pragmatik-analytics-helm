@@ -28,7 +28,7 @@ spec:
                 topologyKey: "kubernetes.io/hostname"
       containers:
         - name: enrich-server
-          image: {{ .Values.enrich.image }}
+          image: "{{ .Values.enrich.image.repository }}:{{ .Values.enrich.image.tag }}"
           command:
             - "/home/snowplow/bin/pragmatik-enrich-kafka"
             - "--config"
