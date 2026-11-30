@@ -30,9 +30,7 @@ spec:
         - name: collector-server
           image: "{{ .Values.collector.image.repository }}:{{ .Values.collector.image.tag }}"
           command:
-            - "/home/snowplow/bin/pragmatik-collector"
-            - "--config"
-            - "/snowplow/config/config.hocon"
+            {{- toYaml .Values.collector.command | nindent 12 }}
           imagePullPolicy: IfNotPresent
           livenessProbe:
             httpGet:

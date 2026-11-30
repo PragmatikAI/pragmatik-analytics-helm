@@ -6,6 +6,10 @@ collector:
   image:
     repository: pragmatikai/pragmatik-collector-kafka
     tag: "3.0.0"
+  command:
+    - "/home/snowplow/bin/pragmatik-collector"
+    - "--config"
+    - "/snowplow/config/config.hocon"
   replicas: 1
   resources:
     requests:
