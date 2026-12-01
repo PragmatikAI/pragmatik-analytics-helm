@@ -70,10 +70,9 @@ data:
           port = {{ .Values.collector.kafka.bootstrapServicePort }} 
           brokers = "{{ .Values.collector.kafka.bootstrapServiceName }}:{{ .Values.collector.kafka.bootstrapServicePort }}"
           backoffPolicy {
-            minBackoff = 1000
-            maxBackoff = 1000
-            totalBackoff = 10000
-            multiplier = 1
+            minBackoff = 500
+            maxBackoff = 5000
+            maxRetries = 10
           }
         }
         buffer {
